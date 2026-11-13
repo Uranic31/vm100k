@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>100 000 višinskih metrov</title>
+<meta name="theme-color" content="#2d6e4e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="100k vm">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3f5ef;--card:#ffffff;--ink:#1c2920;--mute:#65726a;--line:#dde3da;--accent:#2d6e4e;--accent-ink:#ffffff;--warn:#b4512a;--plan:#8f9d95;--soft:#e8efe9;--c2:#c46a1f;--c3:#2f6fb5;--c4:#8e4a9e}
+@media (prefers-color-scheme:dark){:root{--bg:#111611;--card:#1a211b;--ink:#e7eee8;--mute:#92a097;--line:#2a342c;--accent:#6bc08e;--accent-ink:#0e1a12;--warn:#e38b60;--plan:#7a877f;--soft:#222c24;--c2:#eb9a52;--c3:#6fa6e6;--c4:#c48ad3}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--mute);margin:4px 2px 12px;text-transform:uppercase}
+h2{font-size:15px;margin:0 0 10px;font-weight:650}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.big{font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font-size:20px;font-weight:600;color:var(--mute);margin-left:4px;letter-spacing:0}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.bar{position:relative;height:14px;border-radius:8px;background:var(--soft);margin:14px 0 6px;overflow:visible}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--accent);min-width:0}
+.bar .plan{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);opacity:.55;border-radius:1px}
+.bar.thin{height:8px;margin:6px 0 0}
+.bar.thin .plan{top:-3px;bottom:-3px}
+.barlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--soft);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:12px;color:var(--mute)}
+.tile .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .v small{font-size:13px;font-weight:500;color:var(--mute)}
+.good{color:var(--accent)}.bad{color:var(--warn)}
+form .row{display:flex;gap:10px;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+input,button,select{font:inherit}
+input[type=text],input[type=date],input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.f1{flex:1;min-width:0}
+.btn{appearance:none;border:0;border-radius:12px;padding:13px 16px;font-weight:650;min-height:48px;cursor:pointer;background:var(--accent);color:var(--accent-ink);width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sec{background:var(--soft);color:var(--ink);width:auto}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px;width:auto}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px 4px;cursor:pointer}
+.msg{font-size:13px;color:var(--warn);min-height:18px;margin:2px 0 8px}
+.note{font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:14px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list .d{flex:1;min-width:0}
+ul.list .d b{font-weight:600}
+ul.list .d span{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ul.list .m{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.list li.out{opacity:.5}
+.acts{display:flex;gap:6px}
+.mrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.mrow .n{width:30px;color:var(--mute)}
+.mrow .t{flex:1;position:relative;height:16px;background:var(--soft);border-radius:6px}
+.mrow .t i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px}
+.mrow .t u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.mrow .v{width:64px;text-align:right;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mute);font-size:10px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--accent);vertical-align:middle;margin-right:5px}
+.legend i.p{border-top:2px dashed var(--plan)}
+details summary{cursor:pointer;font-weight:650;font-size:15px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:5}
+#toast.on{opacity:1}
+.top5 li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.top5 li:first-child{border-top:0}
+.cmp{list-style:none;margin:0;padding:0}
+.cmp li{padding:10px 0;border-top:1px solid var(--line)}
+.cmp li:first-child{border-top:0;padding-top:2px}
+.cmp .h{display:flex;align-items:baseline;gap:8px}
+.cmp .rk{width:18px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.cmp .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
+.cmp .nm{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .tot{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp .ln{font-size:12.5px;color:var(--mute);margin-left:36px;margin-top:2px}
+.cmp .bar{margin-left:36px}
+main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
+.top h1{margin:0}
+#sync{font-size:12px;color:var(--mute);text-align:right;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:12px}
+#sync.err{color:var(--warn)}
+.who{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.who button{text-align:left}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:12px 0}
+.sep:before,.sep:after{content:"";flex:1;border-top:1px solid var(--line)}
+.inv{width:100%;font-size:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}
+.steps{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
+.steps li{margin:3px 0}
+:root{--mtn:#dbe8de;--mtn2:#c7dccd}
+@media (prefers-color-scheme:dark){:root{--mtn:#26352a;--mtn2:#2f4234}}
+.tabs{display:flex;gap:6px;margin:0 0 14px;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0}
+.tabs button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .gear{margin-left:auto;padding:8px 10px;display:flex;align-items:center}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px}
+.pt{background:var(--soft);border-radius:12px;padding:9px 11px;min-width:0}
+.pt .nm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pt .nm i{width:9px;height:9px;border-radius:50%;flex:none}
+.pt .tv{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+.pt .tv small{font-size:13px;font-weight:500;color:var(--mute)}
+.pt .ts{font-size:12px;color:var(--mute);margin-top:1px}
+.pt .lead{font-size:11px;font-weight:650;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 6px;margin-left:auto}
+.gb{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1px solid var(--line);padding:0 2px}
+.gb .g{flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;min-width:0}
+.gb .g b{flex:1;border-radius:3px 3px 0 0;min-height:0}
+.gbl{display:flex;gap:6px;font-size:11px;color:var(--mute);margin-top:4px;padding:0 2px}
+.gbl span{flex:1;text-align:center;min-width:0}
+.wgrid{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.wgrid span{height:20px;border-radius:4px;background:var(--soft)}
+.wgrid span.cur{outline:2px solid var(--ink);outline-offset:1px}
+.legend .sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chips button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.chips button i{width:9px;height:9px;border-radius:50%}
+.chips button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>100 000 višinskih metrov</h1><button id="sync" type="button" hidden></button></div>
+
+  <!-- ===== NASTAVITEV ===== -->
+  <section id="setup" hidden>
+    <div class="card" id="step1">
+      <h2>Poveži se s preglednico</h2>
+      <div class="sub" style="margin:0 0 12px">Vpiši povezavo do Google skripte in ključ. Če si dobil povabilo, ga samo prilepi v prvo polje.</div>
+      <div style="margin-bottom:10px"><label for="sUrl">Povezava (konča se z /exec) ali povabilo</label><input type="text" id="sUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <div style="margin-bottom:10px"><label for="sKey">Ključ</label><input type="text" id="sKey" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="iz zavihka Nastavitve v preglednici"></div>
+      <div class="msg" id="s1Msg"></div>
+      <button class="btn" type="button" id="sConnect">Poveži</button>
+    </div>
+    <div class="card" id="step2" hidden>
+      <h2>Kdo si?</h2>
+      <div class="sub" style="margin:0">Če že vnašaš na drugi napravi, izberi svoje ime.</div>
+      <div class="who" id="whoList"></div>
+      <div class="sep" id="whoSep">ali nov udeleženec</div>
+      <div style="margin-bottom:10px"><label for="sName">Tvoje ime</label><input type="text" id="sName" maxlength="40" placeholder="npr. Luka"></div>
+      <div style="margin-bottom:10px"><label for="sGoal">Cilj (m)</label><input type="number" id="sGoal" inputmode="numeric" value="100000" min="1000" step="1000"></div>
+      <div class="msg" id="s2Msg"></div>
+      <button class="btn" type="button" id="sJoin">Pridruži se izzivu</button>
+      <button class="link" type="button" id="sBack">Nazaj</button>
+    </div>
+  </section>
+
+  <!-- ===== APLIKACIJA ===== -->
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="pregled" class="on">Pregled</button>
+      <button type="button" role="tab" data-tab="vnosi">Vnosi</button>
+      <button type="button" role="tab" data-tab="nastavitve" class="gear" aria-label="Nastavitve" title="Nastavitve"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </nav>
+
+    <!-- PREGLED -->
+    <div id="v-pregled">
+      <section class="card">
+        <div id="mtn"></div>
+        <div class="ptiles" id="ptiles"></div>
+        <div class="sub" id="duelHint" style="margin-top:8px"></div>
+      </section>
+
+      <section class="card">
+        <h2 id="formTitle">Nov vnos</h2>
+        <form id="form" autocomplete="off">
+          <div class="row">
+            <div class="f1"><label for="fDate">Datum</label><input type="date" id="fDate" required></div>
+            <div class="f1"><label for="fM">Višinski metri</label><input type="number" id="fM" inputmode="numeric" min="1" max="20000" step="1" placeholder="npr. 650" required></div>
+          </div>
+          <div style="margin-bottom:10px"><label for="fNote">Opomba (neobvezno)</label><input type="text" id="fNote" maxlength="120" placeholder="npr. Triglav, Šmarna gora …"></div>
+          <div class="msg" id="formMsg"></div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit" id="fBtn">Dodaj</button>
+            <button class="btn sec" type="button" id="fCancel" hidden>Prekliči</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Po mesecih</h2>
+        <div id="mbars"></div>
+      </section>
+
+      <section class="card" id="weekCard">
+        <h2>Zmagovalec tedna</h2>
+        <div class="wgrid" id="weeks"></div>
+        <div class="legend" id="weekLegend"></div>
+      </section>
+
+      <section class="card">
+        <h2>Potek skozi leto</h2>
+        <div id="chart"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+    </div>
+
+    <!-- VNOSI -->
+    <div id="v-vnosi" hidden>
+      <div class="chips" id="chips"></div>
+      <section class="card" id="summary"></section>
+      <section class="card" id="paceCard"></section>
+      <section class="card">
+        <h2>Po mesecih</h2>
+        <div id="months"></div>
+        <div class="sub" style="margin-top:8px">Navpična črtica je načrtovano število metrov za mesec.</div>
+      </section>
+      <section class="card" id="statsCard"></section>
+      <section class="card">
+        <h2 id="listTitle">Vnosi</h2>
+        <ul class="list" id="list"></ul>
+        <div id="more" style="margin-top:8px"></div>
+      </section>
+    </div>
+
+    <!-- NASTAVITVE -->
+    <div id="v-nastavitve" hidden>
+      <section class="card">
+        <h2>Povabi prijatelja</h2>
+        <div class="sub" style="margin:0">Pošlji mu to povezavo. Ko jo odpre, vpiše svoje ime in se pojavi na gori.</div>
+        <input class="inv" id="invLink" readonly>
+        <div style="margin-top:10px"><button class="btn sec" type="button" id="invCopy">Kopiraj povezavo</button></div>
+      </section>
+      <section class="card">
+        <h2>Moje nastavitve</h2>
+        <div style="margin-bottom:10px"><label for="cName">Ime</label><input type="text" id="cName" maxlength="40"></div>
+        <div style="margin-bottom:10px"><label for="cGoal">Moj cilj (m)</label><input type="number" id="cGoal" inputmode="numeric" min="1000" step="100"></div>
+        <div class="row" style="display:flex;gap:10px;margin-bottom:10px">
+          <div class="f1"><label for="cStart">Začetek</label><input type="date" id="cStart"></div>
+          <div class="f1"><label for="cEnd">Konec</label><input type="date" id="cEnd"></div>
+        </div>
+        <div class="msg" id="cMsg"></div>
+        <button class="btn sec" type="button" id="cSave">Shrani nastavitve</button>
+      </section>
+      <section class="card">
+        <h2>Izvoz</h2>
+        <div class="sub" style="margin:0 0 10px">Vsi podatki so tudi v tvoji Google Preglednici.</div>
+        <button class="btn sec" type="button" id="exCsv">Izvozi moje vnose (CSV)</button>
+        <div style="margin-top:14px"><button class="link" type="button" id="logout">Odjavi to napravo</button></div>
+      </section>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var DEFAULT_CFG={goal:100000,start:"2027-01-01",end:"2027-12-31"};
+var K_CONN="vm100k-conn", K_DATA="vm100k-data", K_OUT="vm100k-outbox";
+var MONTHS=["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
+var WEEKDAYS=["ned","pon","tor","sre","čet","pet","sob"];
+var COLORS=["var(--accent)","var(--c2)","var(--c3)","var(--c4)"];
+
+var conn=null;            // {url,key,uid}
+var server={users:[],entries:[],syncedAt:0};
+var outbox=[];
+var pending=null;         // {url,key,data} med nastavitvijo
+var syncing=false, syncAgain=false, lastErr="";
+var editingId=null, showAll=false, confirmingId=null, confirmTimer=null, logoutArmed=false;
+
+/* ---------- pomožne ---------- */
+function $(s){return document.querySelector(s)}
+function pad(n){return String(n).padStart(2,"0")}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2],12)}
+function dayDiff(a,b){return Math.round((parse(b).getTime()-parse(a).getTime())/864e5)}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function fmt1(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function dLong(s){var d=parse(s);return WEEKDAYS[d.getDay()]+", "+d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear()}
+function dShort(s){var d=parse(s);return d.getDate()+". "+(d.getMonth()+1)+". "+d.getFullYear()}
+function todayStr(){return ymd(new Date())}
+function newId(p){return (p||"e")+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function validDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove("on")},2600)}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function plural(n,f){var m=n%100;return n+" "+(m===1?f[0]:m===2?f[1]:(m===3||m===4)?f[2]:f[3])}
+
+function normCfg(c){
+  var g=Number(c&&c.goal);
+  var s=c&&validDate(c.start)?c.start:DEFAULT_CFG.start;
+  var e=c&&validDate(c.end)?c.end:DEFAULT_CFG.end;
+  if(!(g>0)) g=DEFAULT_CFG.goal;
+  if(dayDiff(s,e)<0){s=DEFAULT_CFG.start;e=DEFAULT_CFG.end}
+  return {goal:g,start:s,end:e};
+}
+function normEntry(x){
+  if(!x||!validDate(x.date)||!x.id||!x.uid) return null;
+  var m=Math.round(Number(x.m));
+  if(!(m>0&&m<=20000)) return null;
+  return {id:String(x.id),uid:String(x.uid),date:x.date,m:m,note:String(x.note||"").slice(0,120)};
+}
+
+/* ---------- strežnik (Google Apps Script) ---------- */
+function withTimeout(ms){var c=new AbortController();setTimeout(function(){c.abort()},ms);return c.signal}
+async function readJson(r){
+  var t=await r.text();
+  try{return JSON.parse(t)}catch(e){throw new Error("Strežnik ni vrnil pravih podatkov. Preveri povezavo in da je uvedba dostopna vsem.")}
+}
+async function apiGet(url,key){
+  var r=await fetch(url+(url.indexOf("?")<0?"?":"&")+"action=all&key="+encodeURIComponent(key),{signal:withTimeout(25000),cache:"no-store"});
+  var j=await readJson(r);
+  if(!j.ok) throw new Error(j.error||"Napaka strežnika");
+  return j.data;
+}
+async function apiPost(ops){
+  var r=await fetch(conn.url,{method:"POST",body:JSON.stringify({key:conn.key,ops:ops}),signal:withTimeout(30000)});
+  var j=await readJson(r);
+  if(!j.ok) throw new Error(j.error||"Napaka strežnika");
+  return j;
+}
+
+/* ---------- pogled: podatki strežnika + čakajoče spremembe ---------- */
+function view(){
+  var users={}, entries={};
+  server.users.forEach(function(u){users[u.id]={id:u.id,name:u.name,cfg:normCfg(u)}});
+  server.entries.forEach(function(e){var n=normEntry(e);if(n) entries[n.id]=n});
+  outbox.forEach(function(op){
+    if(op.type==="entry"){var n=normEntry(op.entry);if(n) entries[n.id]=n}
+    else if(op.type==="del") delete entries[op.id];
+    else if(op.type==="user") users[op.user.id]={id:op.user.id,name:op.user.name,cfg:normCfg(op.user)};
+  });
+  var byUser={};
+  Object.keys(entries).forEach(function(id){var e=entries[id];(byUser[e.uid]=byUser[e.uid]||[]).push(e)});
+  return {users:users,byUser:byUser};
+}
+var V=null;
+function me(){return conn&&conn.uid}
+function myUser(){return (V&&V.users[me()])||{id:me(),name:"",cfg:Object.assign({},DEFAULT_CFG)}}
+function cfg(){return myUser().cfg}
+function myEntries(){return (V&&V.byUser[me()])||[]}
+function others(){
+  return Object.keys(V.users).filter(function(u){return u!==me()}).sort(function(a,b){return V.users[a].name.localeCompare(V.users[b].name,"sl")});
+}
+function colorOf(uid){
+  if(uid===me()) return COLORS[0];
+  var i=others().indexOf(uid);
+  return COLORS[1+(Math.max(0,i)%(COLORS.length-1))];
+}
+function nameOf(uid){
+  var u=V.users[uid];var n=(u&&u.name)||"Neznan";
+  return uid===me()?n+" (ti)":n;
+}
+
+/* ---------- čakalna vrsta in sinhronizacija ---------- */
+function saveLocal(){lsSet(K_DATA,server);lsSet(K_OUT,outbox)}
+function queue(op){op.opId=newId("o");outbox.push(op);saveLocal();render();sync()}
+async function sync(){
+  if(!conn) return;
+  if(syncing){syncAgain=true;return}
+  syncing=true;renderSync();
+  try{
+    var data;
+    if(outbox.length){
+      var ops=outbox.slice(0,200);
+      var res=await apiPost(ops);
+      var done={};(res.done||[]).forEach(function(id){done[id]=true});
+      outbox=outbox.filter(function(o){return !done[o.opId]});
+      if(res.failed&&res.failed.length) toast("Strežnik ni sprejel spremembe: "+res.failed[0].error);
+      data=res.data;
+      if(outbox.length) syncAgain=true;
+    }else{
+      data=await apiGet(conn.url,conn.key);
+    }
+    server={users:data.users||[],entries:data.entries||[],syncedAt:Date.now()};
+    lastErr="";
+    saveLocal();
+  }catch(e){
+    lastErr=(e&&e.name==="AbortError")?"Strežnik se ne odziva":(e&&e.message&&!/fetch|network|load failed/i.test(e.message)?e.message:"Brez povezave");
+  }
+  syncing=false;
+  render();
+  if(syncAgain&&!lastErr){syncAgain=false;sync()}else syncAgain=false;
+}
+function renderSync(){
+  var el=$("#sync");if(!conn){el.hidden=true;return}
+  el.hidden=false;el.classList.toggle("err",!!lastErr);
+  var n=outbox.length, wait=n?" · "+plural(n,["sprememba čaka","spremembi čakata","spremembe čakajo","sprememb čaka"]):"";
+  if(syncing) el.textContent="Sinhroniziram …";
+  else if(lastErr) el.textContent=lastErr+wait;
+  else if(n) el.textContent="Pošiljam"+wait;
+  else if(server.syncedAt){var d=new Date(server.syncedAt);el.textContent="Posodobljeno ob "+pad(d.getHours())+":"+pad(d.getMinutes())}
+  else el.textContent="";
+}
+$("#sync").addEventListener("click",function(){sync()});
+
+/* ---------- izračuni ---------- */
+function compute(c,entries){
+  var totalDays=dayDiff(c.start,c.end)+1, today=todayStr();
+  var inr=entries.filter(function(e){return e.date>=c.start&&e.date<=c.end});
+  var total=inr.reduce(function(a,e){return a+e.m},0);
+  var status, elapsed;
+  if(today<c.start){status="before";elapsed=0}
+  else if(today>c.end){status="after";elapsed=totalDays}
+  else{status="run";elapsed=dayDiff(c.start,today)+1}
+  var perDay=c.goal/totalDays, planned=perDay*elapsed, remaining=Math.max(0,c.goal-total);
+  var daysLeftIncl=status==="before"?totalDays:(status==="after"?0:totalDays-elapsed+1);
+  var needDay=daysLeftIncl>0?remaining/daysLeftIncl:0;
+  var byDate={};inr.forEach(function(e){byDate[e.date]=(byDate[e.date]||0)+e.m});
+  var mStart=today.slice(0,8)+"01", wStart=addDays(today,-6), month=0, week=0;
+  inr.forEach(function(e){if(e.date<=today){if(e.date>=mStart) month+=e.m;if(e.date>=wStart) week+=e.m}});
+  return {cfg:c,totalDays:totalDays,today:today,total:total,status:status,elapsed:elapsed,perDay:perDay,planned:planned,remaining:remaining,daysLeftIncl:daysLeftIncl,needDay:needDay,byDate:byDate,month:month,week:week};
+}
+
+/* ---------- prikaz ---------- */
+var tab="pregled", sel=null;
+function sty(c){return 'style="fill:'+c+'"'}
+function people(){return [me()].concat(others())}
+function cfgOf(uid){var u=V.users[uid];return u?u.cfg:(uid===me()?cfg():Object.assign({},DEFAULT_CFG))}
+function entriesOf(uid){return V.byUser[uid]||[]}
+function allRows(){
+  return people().map(function(u){return {uid:u,c:compute(cfgOf(u),entriesOf(u))}})
+    .sort(function(a,b){return b.c.total/b.c.cfg.goal-a.c.total/a.c.cfg.goal||b.c.total-a.c.total});
+}
+function paceText(c){
+  if(c.status==="before") return "še se ni začelo";
+  var d=c.total-c.planned;
+  return d>=0?'<span class="good">+'+fmt(d)+' m</span>':'<span class="bad">−'+fmt(-d)+' m</span>';
+}
+
+function renderMountain(rows){
+  var W=360,H=212;
+  var T=[[14,198],[92,142],[134,160],[206,96],[230,108],[262,30]];
+  var segs=[],tot=0;
+  for(var i=1;i<T.length;i++){var dx=T[i][0]-T[i-1][0],dy=T[i][1]-T[i-1][1],l=Math.sqrt(dx*dx+dy*dy);segs.push(l);tot+=l}
+  function at(f){
+    f=Math.max(0,Math.min(1,f));var d=f*tot;
+    for(var i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){var k=segs[i]?Math.min(1,d/segs[i]):0;return [T[i][0]+(T[i+1][0]-T[i][0])*k,T[i][1]+(T[i+1][1]-T[i][1])*k]}d-=segs[i]}
+  }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gora z napredkom udeležencev">';
+  s+='<polygon points="118,200 196,118 246,150 292,112 356,200" '+sty("var(--mtn2)")+'/>';
+  s+='<polygon points="'+T.map(function(p){return p.join(",")}).join(" ")+' 300,84 348,200 6,200" '+sty("var(--mtn)")+'/>';
+  s+='<polyline points="'+T.map(function(p){return p.join(",")}).join(" ")+'" style="fill:none;stroke:var(--plan);stroke-width:1.5;stroke-dasharray:3 4"/>';
+  s+='<line x1="262" y1="30" x2="262" y2="6" style="stroke:var(--ink);stroke-width:1.5"/><polygon points="262,6 280,11 262,16" '+sty("var(--ink)")+'/>';
+  s+='<text x="286" y="16" '+sty("var(--mute)")+'>cilj</text>';
+  var mc=compute(cfg(),myEntries());
+  if(mc.status==="run"){
+    var pf=Math.min(1,mc.planned/mc.cfg.goal), pp=at(pf);
+    s+='<line x1="'+pp[0]+'" y1="'+pp[1]+'" x2="'+pp[0]+'" y2="'+(pp[1]-18)+'" style="stroke:var(--plan);stroke-width:1.5"/>';
+    s+='<polygon points="'+pp[0]+','+(pp[1]-18)+' '+(pp[0]+11)+','+(pp[1]-15)+' '+pp[0]+','+(pp[1]-12)+'" '+sty("var(--plan)")+'/>';
+    s+='<text x="'+(pp[0]+2)+'" y="'+(pp[1]+16)+'" text-anchor="middle" '+sty("var(--mute)")+'>načrt '+Math.round(pf*100)+' %</text>';
+  }
+  var pts=rows.map(function(r){var f=r.c.total/r.c.cfg.goal, p=at(f);return {r:r,f:f,x:p[0],y:p[1],ly:p[1]-4}});
+  var byY=pts.slice().sort(function(a,b){return a.ly-b.ly});
+  for(var j=1;j<byY.length;j++){if(byY[j].ly-byY[j-1].ly<16) byY[j].ly=byY[j-1].ly+16}
+  var lbl="";
+  pts.forEach(function(q){
+    var col=colorOf(q.r.uid), nm=V.users[q.r.uid]?V.users[q.r.uid].name:"Ti";
+    s+='<circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="7.5" style="fill:'+col+';stroke:var(--card);stroke-width:2.5"/>';
+    var lx=Math.max(80,q.x-13);
+    if(Math.abs(q.ly-q.y)>9) s+='<line x1="'+(lx+3).toFixed(1)+'" y1="'+(q.ly-4).toFixed(1)+'" x2="'+(q.x-6).toFixed(1)+'" y2="'+q.y.toFixed(1)+'" style="stroke:'+col+';stroke-width:1"/>';
+    lbl+='<text x="'+lx.toFixed(1)+'" y="'+q.ly.toFixed(1)+'" text-anchor="end" style="fill:'+col+';font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:3px">'+esc(nm)+' '+fmt1(q.f*100)+' %</text>';
+  });
+  $("#mtn").innerHTML=s+lbl+'</svg>';
+}
+function renderTiles(rows){
+  var box=$("#ptiles");box.textContent="";
+  var multi=rows.length>1;
+  rows.forEach(function(r,i){
+    var c=r.c, d=document.createElement("div");d.className="pt";
+    var lead=multi&&i===0&&c.total/c.cfg.goal>rows[1].c.total/rows[1].c.cfg.goal;
+    d.innerHTML='<div class="nm"><i style="background:'+colorOf(r.uid)+'"></i><span class="n"></span>'+(lead?'<span class="lead">vodi</span>':'')+'</div>'+
+      '<div class="tv">'+fmt(c.total)+' <small>m</small></div>'+
+      '<div class="ts">'+fmt1(c.total/c.cfg.goal*100)+' % · '+paceText(c)+'</div>';
+    d.querySelector(".n").textContent=nameOf(r.uid);
+    box.appendChild(d);
+  });
+  $("#duelHint").textContent=multi?"Na gori je vsak glede na odstotek svojega cilja.":"Povabi prijatelja (zobnik zgoraj desno), da se pridruži na gori.";
+}
+function monthsOf(C){
+  var sd=parse(C.start), ed=parse(C.end), cur=new Date(sd.getFullYear(),sd.getMonth(),1,12), out=[];
+  while(cur<=ed){
+    var y=cur.getFullYear(), m=cur.getMonth();
+    var first=ymd(new Date(y,m,1,12)), lastD=ymd(new Date(y,m+1,0,12));
+    out.push({a:first<C.start?C.start:first,b:lastD>C.end?C.end:lastD,n:MONTHS[m]+(ed.getFullYear()!==sd.getFullYear()?" "+String(y).slice(2):"")});
+    cur=new Date(y,m+1,1,12);
+  }
+  return out;
+}
+function renderMonthBars(rows){
+  var ms=monthsOf(cfg()), order=people(), max=1, data={};
+  order.forEach(function(u){
+    var bd=compute(cfgOf(u),entriesOf(u)).byDate;
+    data[u]=ms.map(function(mo){var s=0;Object.keys(bd).forEach(function(d){if(d>=mo.a&&d<=mo.b) s+=bd[d]});max=Math.max(max,s);return s});
+  });
+  var h='<div class="gb">';
+  ms.forEach(function(mo,i){
+    h+='<div class="g">';
+    order.forEach(function(u){var v=data[u][i];h+='<b style="background:'+colorOf(u)+';height:'+(v/max*100).toFixed(1)+'%" title="'+esc(nameOf(u))+': '+fmt(v)+' m"></b>'});
+    h+='</div>';
+  });
+  h+='</div><div class="gbl">'+ms.map(function(mo){return '<span>'+mo.n+'</span>'}).join("")+'</div>';
+  var best=ms.map(function(mo,i){return i}).filter(function(i){return order.some(function(u){return data[u][i]>0})});
+  if(best.length){
+    var i=best[best.length-1];
+    h+='<div class="sub" style="margin-top:8px">'+ms[i].n+': '+order.map(function(u){return '<span class="sq" style="background:'+colorOf(u)+'"></span>'+esc(nameOf(u))+' '+fmt(data[u][i])+' m'}).join(" · ")+'</div>';
+  }
+  $("#mbars").innerHTML=h;
+}
+function renderWeeks(rows){
+  var card=$("#weekCard"), order=people();
+  if(order.length<2){card.hidden=true;return}
+  card.hidden=false;
+  var C=cfg(), c0=compute(C,myEntries()), nW=Math.ceil(c0.totalDays/7);
+  var cur=c0.status==="before"?-1:c0.status==="after"?nW:Math.floor((c0.elapsed-1)/7);
+  var sums={}, wins={};
+  order.forEach(function(u){
+    wins[u]=0;sums[u]=new Array(nW).fill(0);
+    entriesOf(u).forEach(function(e){var w=Math.floor(dayDiff(C.start,e.date)/7);if(w>=0&&w<nW) sums[u][w]+=e.m});
+  });
+  var g=$("#weeks");g.textContent="";
+  for(var w=0;w<nW;w++){
+    var sp=document.createElement("span"), best=null, bv=0, tie=false;
+    if(w<=cur){
+      order.forEach(function(u){var v=sums[u][w];if(v>bv){bv=v;best=u;tie=false}else if(v===bv&&v>0){tie=true}});
+      if(best&&!tie){sp.style.background=colorOf(best);if(w<cur) wins[best]++}
+    }
+    if(w===cur) sp.className="cur";
+    var from=addDays(C.start,w*7);
+    sp.title=dShort(from)+": "+order.map(function(u){return nameOf(u)+" "+fmt(sums[u][w])+" m"}).join(", ");
+    g.appendChild(sp);
+  }
+  $("#weekLegend").innerHTML=order.map(function(u){return '<span><span class="sq" style="background:'+colorOf(u)+'"></span>'+esc(nameOf(u))+': '+plural(wins[u],["zmaga","zmagi","zmage","zmag"])+'</span>'}).join("")+'<span>obroba = ta teden</span>';
+}
+function renderChart(){
+  var C=cfg(), c0=compute(C,myEntries()), td=c0.totalDays;
+  var W=360,H=210,L=44,R=10,T=10,B=24,w=W-L-R,h=H-T-B;
+  var series=people().map(function(u){
+    var byDate={};
+    entriesOf(u).forEach(function(e){if(e.date>=C.start&&e.date<=C.end) byDate[e.date]=(byDate[e.date]||0)+e.m});
+    var total=Object.keys(byDate).reduce(function(a,d){return a+byDate[d]},0);
+    return {uid:u,byDate:byDate,total:total};
+  });
+  var ymax=Math.max.apply(null,[C.goal].concat(series.map(function(s){return s.total})))*1.02;
+  function X(i){return L+w*i/td}
+  function Y(v){return T+h*(1-v/ymax)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Graf poteka">';
+  for(var k=0;k<=4;k++){
+    var v=C.goal*k/4, y=Y(v);
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line);stroke-width:1"/>';
+    s+='<text x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end">'+(v>=1000?fmt1(v/1000).replace(",0","")+"k":v)+'</text>';
+  }
+  var ms=monthsOf(C), every=Math.ceil(ms.length/12);
+  ms.forEach(function(mo,i){if(i%every===0){var idx=Math.max(0,dayDiff(C.start,mo.a));s+='<text x="'+(X(idx)+2)+'" y="'+(H-8)+'">'+mo.n.split(" ")[0]+'</text>'}});
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(td)+'" y2="'+Y(C.goal)+'" style="stroke:var(--plan);stroke-width:2;stroke-dasharray:5 4"/>';
+  if(c0.status!=="before"){
+    series.slice().reverse().forEach(function(sr){
+      var dates=Object.keys(sr.byDate).sort(), pts=[[0,0]], cum=0;
+      dates.forEach(function(d){cum+=sr.byDate[d];pts.push([dayDiff(C.start,d)+1,cum])});
+      var endIdx=Math.min(c0.elapsed,td);
+      if(pts[pts.length-1][0]<endIdx) pts.push([endIdx,cum]);
+      var col=colorOf(sr.uid);
+      s+='<path d="'+pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ")+'" style="fill:none;stroke:'+col+';stroke-width:'+(sr.uid===me()?2.5:2)+';stroke-linejoin:round;stroke-linecap:round"/>';
+      var last=pts[pts.length-1];
+      s+='<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="3.5" style="fill:'+col+'"/>';
+    });
+  }
+  $("#chart").innerHTML=s+'</svg>';
+  var lg=$("#legend");lg.textContent="";
+  series.forEach(function(sr){
+    var sp=document.createElement("span"),i=document.createElement("i");
+    i.style.borderTopColor=colorOf(sr.uid);sp.appendChild(i);
+    sp.appendChild(document.createTextNode(series.length>1?nameOf(sr.uid):"Dejansko"));lg.appendChild(sp);
+  });
+  var sp2=document.createElement("span");sp2.innerHTML='<i class="p"></i>Moj enakomeren načrt';lg.appendChild(sp2);
+}
+
+/* --- zavihek Vnosi --- */
+function renderChips(){
+  var box=$("#chips");box.textContent="";
+  people().forEach(function(u){
+    var b=document.createElement("button");b.type="button";if(u===sel) b.className="on";
+    var i=document.createElement("i");i.style.background=colorOf(u);b.appendChild(i);
+    b.appendChild(document.createTextNode(nameOf(u)));
+    b.addEventListener("click",function(){sel=u;showAll=false;render()});
+    box.appendChild(b);
+  });
+}
+function renderSummary(c){
+  var g=c.cfg.goal, pct=Math.min(100,c.total/g*100), planPct=Math.min(100,c.planned/g*100);
+  var html='<div class="big">'+fmt(c.total)+'<small>m</small></div>'+
+    '<div class="sub">od '+fmt(g)+' m · '+fmt1(c.total/g*100)+' %</div>'+
+    '<div class="bar"><div class="fill" style="width:'+pct+'%;background:'+colorOf(sel)+'"></div>'+(c.status==="run"?'<div class="plan" style="left:calc('+planPct+'% - 1px)"></div>':'')+'</div>'+
+    '<div class="barlbl"><span>0</span>'+(c.status==="run"?'<span>črta = načrt za danes</span>':'<span></span>')+'<span>'+fmt(g)+'</span></div>';
+  var step=g/10, ms=Math.floor(c.total/step+1)*step;
+  if(c.total>=g) html+='<div class="sub good" style="margin-top:10px;font-weight:650">Cilj je dosežen!</div>';
+  else html+='<div class="sub" style="margin-top:10px">Naslednji mejnik: '+fmt(ms)+' m (še '+fmt(ms-c.total)+' m)</div>';
+  $("#summary").innerHTML=html;
+}
+function renderPace(c){
+  var h='<h2>Tempo</h2>';
+  if(c.status==="before"){
+    var n=dayDiff(c.today,c.cfg.start);
+    h+='<div class="sub" style="margin:0 0 10px">Izziv se začne čez '+n+' '+(n===1?'dan':'dni')+' ('+dShort(c.cfg.start)+').</div>'+
+      '<div class="grid"><div class="tile"><div class="k">Načrt na dan</div><div class="v">'+fmt(c.perDay)+' <small>m</small></div></div>'+
+      '<div class="tile"><div class="k">Načrt na teden</div><div class="v">'+fmt(c.perDay*7)+' <small>m</small></div></div>'+
+      '<div class="tile"><div class="k">Načrt na mesec</div><div class="v">'+fmt(c.perDay*30.4)+' <small>m</small></div></div>'+
+      '<div class="tile"><div class="k">Trajanje</div><div class="v">'+c.totalDays+' <small>dni</small></div></div></div>';
+  }else{
+    var delta=c.total-c.planned, ahead=delta>=0;
+    var proj=c.elapsed>=7&&c.status==="run"?c.total/c.elapsed*c.totalDays:null;
+    h+='<div class="grid">'+
+      '<div class="tile"><div class="k">Načrt do danes</div><div class="v">'+fmt(c.planned)+' <small>m</small></div></div>'+
+      '<div class="tile"><div class="k">'+(ahead?'Pred načrtom':'Za načrtom')+'</div><div class="v '+(ahead?'good':'bad')+'">'+(ahead?'+':'−')+fmt(Math.abs(delta))+' <small>m</small></div><div class="k">≈ '+fmt1(Math.abs(delta)/c.perDay)+' dni načrta</div></div>';
+    if(c.status==="run"){
+      h+='<div class="tile"><div class="k">Potrebno na dan od zdaj</div><div class="v">'+fmt(c.needDay)+' <small>m</small></div><div class="k">'+fmt(c.needDay*7)+' m na teden</div></div>'+
+        '<div class="tile"><div class="k">'+(proj!==null?'Ob tem tempu do konca':'Preostalo dni')+'</div><div class="v">'+(proj!==null?fmt(proj)+' <small>m</small>':c.daysLeftIncl)+'</div>'+(proj!==null?'<div class="k">preostalo dni: '+c.daysLeftIncl+'</div>':'')+'</div>';
+    }else{
+      h+='<div class="tile" style="grid-column:1/-1"><div class="k">Izziv je končan</div><div class="v">'+(c.total>=c.cfg.goal?'Cilj dosežen':'Zmanjkalo '+fmt(c.remaining)+' m')+'</div></div>';
+    }
+    h+='</div>';
+  }
+  $("#paceCard").innerHTML=h;
+}
+function renderMonths(c){
+  var rows=monthsOf(c.cfg).map(function(mo){
+    var act=0;Object.keys(c.byDate).forEach(function(d){if(d>=mo.a&&d<=mo.b) act+=c.byDate[d]});
+    return {n:mo.n,plan:c.perDay*(dayDiff(mo.a,mo.b)+1),act:act};
+  });
+  var max=Math.max.apply(null,[1].concat(rows.map(function(r){return Math.max(r.plan,r.act)})));
+  $("#months").innerHTML=rows.map(function(r){
+    return '<div class="mrow"><span class="n">'+r.n+'</span><span class="t"><i style="width:'+(r.act/max*100)+'%;background:'+colorOf(sel)+'"></i><u style="left:calc('+(r.plan/max*100)+'% - 1px)"></u></span><span class="v">'+fmt(r.act)+' m</span></div>';
+  }).join("");
+}
+function renderStats(c){
+  var dates=Object.keys(c.byDate), n=dates.length;
+  var best=dates.sort(function(a,b){return c.byDate[b]-c.byDate[a]||(a<b?-1:1)}).slice(0,5);
+  var h='<h2>Statistika</h2><div class="grid">'+
+    '<div class="tile"><div class="k">Dni s hojo</div><div class="v">'+n+'</div></div>'+
+    '<div class="tile"><div class="k">Povprečje na dan hoje</div><div class="v">'+(n?fmt(c.total/n):'0')+' <small>m</small></div></div>'+
+    '<div class="tile"><div class="k">Ta mesec</div><div class="v">'+fmt(c.month)+' <small>m</small></div></div>'+
+    '<div class="tile"><div class="k">Zadnjih 7 dni</div><div class="v">'+fmt(c.week)+' <small>m</small></div></div></div>';
+  if(best.length){
+    h+='<div style="margin-top:12px;font-size:13px;color:var(--mute)">Najboljši dnevi</div><ul class="list top5">'+
+      best.map(function(d){return '<li><span>'+dLong(d)+'</span><b>'+fmt(c.byDate[d])+' m</b></li>'}).join("")+'</ul>';
+  }
+  $("#statsCard").innerHTML=h;
+}
+function renderList(){
+  var C=cfgOf(sel), mineSel=sel===me(), pend={};
+  outbox.forEach(function(o){if(o.type==="entry") pend[o.entry.id]=true});
+  $("#listTitle").textContent=mineSel?"Moji vnosi":"Vnosi: "+nameOf(sel);
+  var sorted=entriesOf(sel).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1)});
+  var shown=showAll?sorted:sorted.slice(0,30);
+  if(!sorted.length){$("#list").innerHTML='<li><span class="sub">'+(mineSel?'Še ni vnosov. Dodaj prvega na zavihku Pregled.':'Še ni vnosov.')+'</span></li>';$("#more").innerHTML="";return}
+  $("#list").innerHTML=shown.map(function(e){
+    var inr=e.date>=C.start&&e.date<=C.end, sub=[];
+    if(e.note) sub.push(esc(e.note));
+    if(!inr) sub.push("izven obdobja izziva");
+    if(pend[e.id]) sub.push("čaka na pošiljanje");
+    return '<li class="'+(inr?'':'out')+'"><div class="d"><b>'+dLong(e.date)+'</b>'+sub.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div>'+
+      '<div class="m">'+fmt(e.m)+' m</div>'+
+      (mineSel?'<div class="acts"><button class="btn sec sm" data-act="edit" data-id="'+esc(e.id)+'">Uredi</button><button class="btn sec sm" data-act="del" data-id="'+esc(e.id)+'">'+(confirmingId===e.id?'Res?':'Briši')+'</button></div>':'')+'</li>';
+  }).join("");
+  $("#more").innerHTML=sorted.length>30?'<button class="link" id="toggleAll">'+(showAll?'Pokaži manj':'Pokaži vse ('+sorted.length+')')+'</button>':"";
+}
+function fillCfgForm(){
+  var u=myUser(), C=u.cfg;
+  if(document.activeElement&&/^c(Name|Goal|Start|End)$/.test(document.activeElement.id)) return;
+  $("#cName").value=u.name||"";$("#cGoal").value=C.goal;$("#cStart").value=C.start;$("#cEnd").value=C.end;
+}
+function setTab(t){
+  tab=t;
+  ["pregled","vnosi","nastavitve"].forEach(function(n){$("#v-"+n).hidden=n!==t});
+  document.querySelectorAll(".tabs button").forEach(function(b){var on=b.getAttribute("data-tab")===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
+  render();
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-tab"));window.scrollTo(0,0)})});
+function render(){
+  renderSync();
+  if(!conn) return;
+  V=view();
+  if(!sel||(sel!==me()&&!V.users[sel])) sel=me();
+  if(tab==="pregled"){
+    var rows=allRows();
+    renderMountain(rows);renderTiles(rows);renderMonthBars(rows);renderWeeks(rows);renderChart();
+    if(!editingId){$("#fDate").min=cfg().start;$("#fDate").max=cfg().end}
+  }else if(tab==="vnosi"){
+    var c=compute(cfgOf(sel),entriesOf(sel));
+    renderChips();renderSummary(c);renderPace(c);renderMonths(c);renderStats(c);renderList();
+  }else{
+    fillCfgForm();$("#invLink").value=inviteLink();
+  }
+}
+
+/* ---------- obrazec ---------- */
+function clampDate(d){var C=cfg();return d<C.start?C.start:d>C.end?C.end:d}
+function resetForm(keepDate){
+  editingId=null;
+  $("#fDate").min=cfg().start;$("#fDate").max=cfg().end;
+  $("#fDate").value=keepDate||clampDate(todayStr());
+  $("#fM").value="";$("#fNote").value="";
+  $("#formTitle").textContent="Nov vnos";$("#fBtn").textContent="Dodaj";$("#fCancel").hidden=true;$("#formMsg").textContent="";
+}
+$("#form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var C=cfg(), d=$("#fDate").value, m=parseInt($("#fM").value,10), note=$("#fNote").value.trim(), msg=$("#formMsg");
+  msg.textContent="";
+  if(!d){msg.textContent="Izberi datum.";return}
+  if(!(m>=1&&m<=20000)){msg.textContent="Vnesi število metrov med 1 in 20 000.";return}
+  if(d<C.start||d>C.end){msg.textContent="Datum je izven obdobja izziva ("+dShort(C.start)+" – "+dShort(C.end)+").";return}
+  var wasEdit=!!editingId;
+  queue({type:"entry",entry:{id:editingId||newId("e"),uid:me(),date:d,m:m,note:note}});
+  toast(wasEdit?"Spremembe shranjene":"Dodano: "+fmt(m)+" m");
+  resetForm(d);
+});
+$("#fCancel").addEventListener("click",function(){resetForm()});
+$("#list").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-act]");if(!b) return;
+  var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
+  var e=myEntries().find(function(x){return x.id===id});if(!e) return;
+  if(act==="edit"){
+    setTab("pregled");
+    editingId=id;$("#fDate").value=e.date;$("#fM").value=e.m;$("#fNote").value=e.note||"";
+    $("#formTitle").textContent="Uredi vnos";$("#fBtn").textContent="Shrani spremembe";$("#fCancel").hidden=false;
+    $("#form").scrollIntoView({behavior:"smooth",block:"center"});$("#fM").focus();
+  }else if(act==="del"){
+    if(confirmingId===id){
+      clearTimeout(confirmTimer);confirmingId=null;
+      queue({type:"del",id:id,uid:me()});toast("Vnos izbrisan");
+      if(editingId===id) resetForm();
+    }else{
+      confirmingId=id;clearTimeout(confirmTimer);
+      confirmTimer=setTimeout(function(){confirmingId=null;renderList()},3000);
+      renderList();
+    }
+  }
+});
+$("#more").addEventListener("click",function(ev){if(ev.target.id==="toggleAll"){showAll=!showAll;renderList()}});
+
+/* ---------- nastavitve ---------- */
+$("#cSave").addEventListener("click",function(){
+  var name=$("#cName").value.trim(), g=parseInt($("#cGoal").value,10), s=$("#cStart").value, e=$("#cEnd").value, msg=$("#cMsg");
+  msg.textContent="";
+  if(!name){msg.textContent="Vpiši ime.";return}
+  if(!(g>=1000)){msg.textContent="Cilj mora biti vsaj 1 000 m.";return}
+  if(!s||!e||dayDiff(s,e)<0){msg.textContent="Preveri začetek in konec.";return}
+  queue({type:"user",user:{id:me(),name:name,goal:g,start:s,end:e}});
+  document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+  toast("Nastavitve shranjene");resetForm();render();
+});
+$("#exCsv").addEventListener("click",function(){
+  var rows=myEntries().slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+  if(!rows.length){toast("Ni vnosov za izvoz");return}
+  var q=function(s){s=String(s||"");return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  var csv="﻿datum;visinski_metri;opomba\n"+rows.map(function(e){return e.date+";"+e.m+";"+q(e.note)}).join("\n")+"\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="visinski-metri-"+todayStr()+".csv";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+});
+$("#logout").addEventListener("click",function(){
+  if(!logoutArmed){
+    logoutArmed=true;
+    $("#logout").textContent=outbox.length?"Še "+plural(outbox.length,["sprememba ni poslana","spremembi nista poslani","spremembe niso poslane","sprememb ni poslanih"])+". Tapni še enkrat za odjavo.":"Tapni še enkrat za odjavo";
+    setTimeout(function(){logoutArmed=false;$("#logout").textContent="Odjavi to napravo"},4000);
+    return;
+  }
+  lsDel(K_CONN);lsDel(K_DATA);lsDel(K_OUT);
+  conn=null;server={users:[],entries:[],syncedAt:0};outbox=[];
+  history.replaceState(null,"",location.pathname+location.search);
+  showSetup();
+});
+
+/* ---------- povabilo ---------- */
+function baseUrl(){return location.origin+location.pathname}
+function inviteLink(){return conn?baseUrl()+"#povabilo="+b64e({u:conn.url,k:conn.key}):""}
+$("#invCopy").addEventListener("click",async function(){
+  var t=inviteLink();
+  try{await navigator.clipboard.writeText(t);toast("Povezava kopirana")}
+  catch(e){var i=$("#invLink");i.focus();i.select();toast("Označeno, kopiraj ročno")}
+});
+
+/* ---------- nastavitev povezave ---------- */
+function showSetup(){
+  $("#app").hidden=true;$("#setup").hidden=false;$("#step1").hidden=false;$("#step2").hidden=true;
+  renderSync();
+}
+function showApp(){
+  $("#setup").hidden=true;$("#app").hidden=false;tab="pregled";sel=null;
+  history.replaceState(null,"",location.pathname+location.search+"#p="+b64e({u:conn.url,k:conn.key,i:conn.uid}));
+  resetForm();render();
+}
+function parseInvite(text){
+  var m=/#(?:povabilo|p)=([A-Za-z0-9_-]+)/.exec(text||"");
+  if(!m) return null;
+  var o=b64d(m[1]);
+  return o&&o.u&&o.k?o:null;
+}
+function cleanUrl(u){u=u.trim();return u}
+$("#sUrl").addEventListener("input",function(){
+  var inv=parseInvite(this.value);
+  if(inv){this.value=inv.u;$("#sKey").value=inv.k}
+});
+async function connect(){
+  var url=cleanUrl($("#sUrl").value), key=$("#sKey").value.trim(), msg=$("#s1Msg");
+  msg.textContent="";
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)/.test(url)){msg.textContent="Povezava mora biti URL Google skripte (https://script.google.com/…/exec).";return}
+  if(!key){msg.textContent="Vpiši ključ.";return}
+  var btn=$("#sConnect");btn.disabled=true;btn.textContent="Povezujem …";
+  try{
+    var data=await apiGet(url,key);
+    pending={url:url,key:key,data:data};
+    showStep2();
+  }catch(e){
+    msg.textContent=e&&e.name==="AbortError"?"Strežnik se ne odziva.":(e&&e.message&&!/fetch|network|load failed/i.test(e.message)?e.message:"Povezava ni uspela. Preveri URL in internet.");
+  }
+  btn.disabled=false;btn.textContent="Poveži";
+}
+$("#sConnect").addEventListener("click",connect);
+function showStep2(){
+  $("#step1").hidden=true;$("#step2").hidden=false;$("#s2Msg").textContent="";
+  var list=$("#whoList");list.textContent="";
+  var users=(pending.data.users||[]).slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name),"sl")});
+  users.forEach(function(u){
+    var b=document.createElement("button");b.type="button";b.className="btn sec";b.style.width="100%";
+    b.textContent=u.name;
+    b.addEventListener("click",function(){finishSetup(u.id,null)});
+    list.appendChild(b);
+  });
+  list.hidden=!users.length;$("#whoSep").hidden=!users.length;
+}
+$("#sBack").addEventListener("click",function(){$("#step2").hidden=true;$("#step1").hidden=false});
+$("#sJoin").addEventListener("click",function(){
+  var name=$("#sName").value.trim(), g=parseInt($("#sGoal").value,10), msg=$("#s2Msg");
+  msg.textContent="";
+  if(!name){msg.textContent="Vpiši ime.";return}
+  if(!(g>=1000)){msg.textContent="Cilj mora biti vsaj 1 000 m.";return}
+  if((pending.data.users||[]).some(function(u){return String(u.name).toLowerCase()===name.toLowerCase()})){msg.textContent="To ime že obstaja. Če si to ti, ga izberi zgoraj.";return}
+  finishSetup(newId("u"),{name:name,goal:g});
+});
+function finishSetup(uid,newUser){
+  conn={url:pending.url,key:pending.key,uid:uid};
+  server={users:pending.data.users||[],entries:pending.data.entries||[],syncedAt:Date.now()};
+  outbox=[];pending=null;
+  lsSet(K_CONN,conn);saveLocal();
+  showApp();
+  if(newUser) queue({type:"user",user:{id:uid,name:newUser.name,goal:newUser.goal,start:DEFAULT_CFG.start,end:DEFAULT_CFG.end}});
+}
+
+/* ---------- zagon ---------- */
+function init(){
+  conn=lsGet(K_CONN);
+  var h=location.hash;
+  var pm=/^#p=([A-Za-z0-9_-]+)/.exec(h);
+  if(pm){
+    var o=b64d(pm[1]);
+    if(o&&o.u&&o.k&&o.i&&(!conn||conn.uid!==o.i||conn.url!==o.u)){conn={url:o.u,key:o.k,uid:o.i};lsSet(K_CONN,conn);lsDel(K_DATA);lsDel(K_OUT)}
+  }
+  var inv=/^#povabilo=/.test(h)?parseInvite(h):null;
+  if(conn&&!inv){
+    server=lsGet(K_DATA)||server;outbox=lsGet(K_OUT)||[];
+    if(!Array.isArray(server.users)) server={users:[],entries:[],syncedAt:0};
+    showApp();sync();
+  }else{
+    showSetup();
+    if(inv){$("#sUrl").value=inv.u;$("#sKey").value=inv.k;connect()}
+  }
+  setInterval(function(){if(conn&&document.visibilityState==="visible") sync()},60000);
+  document.addEventListener("visibilitychange",function(){if(conn&&document.visibilityState==="visible") sync()});
+  window.addEventListener("online",function(){if(conn) sync()});
+  if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){
+    try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
