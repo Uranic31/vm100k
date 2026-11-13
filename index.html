@@ -88,10 +88,19 @@ details[open] summary{margin-bottom:12px}
 .cmp .ln{font-size:12.5px;color:var(--mute);margin-left:36px;margin-top:2px}
 .cmp .bar{margin-left:36px}
 main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
-.top h1{margin:0}
-#sync{font-size:12px;color:var(--mute);text-align:right;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:12px}
-#sync.err{color:var(--warn)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;border-radius:14px;flex:none;display:block}
+.bt{margin:0;color:var(--ink);text-transform:none;font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt small{font-size:16px;font-weight:700;color:var(--accent);margin-left:3px;letter-spacing:0}
+.bs{font-size:13.5px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs b{color:var(--accent);font-weight:650}
+#sync{display:flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;flex:none;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+#sync svg{flex:none;width:14px;height:14px;display:block}
+#sync[hidden]{display:none}
+#sync.err{color:var(--warn);border-color:var(--warn)}
+#sync.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .who{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
 .who button{text-align:left}
 .sep{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:12px 0}
@@ -130,23 +139,30 @@ main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px 
 </head>
 <body>
 <main>
-  <div class="top"><h1>100 000 višinskih metrov</h1><button id="sync" type="button" hidden></button></div>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" style="fill:var(--accent)"/><polygon points="20,36 31,19 42,36" style="fill:var(--accent-ink);opacity:.45"/><polygon points="6,36 19,13 32,36" style="fill:var(--accent-ink)"/><polygon points="19,13 15.6,19.2 17.8,18.2 19.3,20.2 20.8,18.2 22.6,19.4" style="fill:var(--accent)"/><rect x="6" y="38.5" width="36" height="2.5" rx="1.2" style="fill:var(--accent-ink)"/></svg>
+      <div style="min-width:0"><h1 class="bt" id="hTitle">Živjo</h1><div class="bs" id="hSub">poveži se in začni</div></div>
+    </div>
+    <button id="sync" type="button" hidden></button>
+  </header>
 
   <!-- ===== NASTAVITEV ===== -->
   <section id="setup" hidden>
     <div class="card" id="step1">
-      <h2>Poveži se s preglednico</h2>
-      <div class="sub" style="margin:0 0 12px">Vpiši povezavo do Google skripte in ključ. Če si dobil povabilo, ga samo prilepi v prvo polje.</div>
-      <div style="margin-bottom:10px"><label for="sUrl">Povezava (konča se z /exec) ali povabilo</label><input type="text" id="sUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
-      <div style="margin-bottom:10px"><label for="sKey">Ključ</label><input type="text" id="sKey" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="iz zavihka Nastavitve v preglednici"></div>
+      <h2>Prijava v izziv</h2>
+      <div class="sub" style="margin:0 0 12px">Če si dobil povabilo, ga prilepi v prvo polje. Lastnik vpiše povezavo do skripte in lastniški ključ.</div>
+      <div style="margin-bottom:10px"><label for="sUrl">Povabilo ali povezava do skripte (/exec)</label><input type="text" id="sUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="prilepi povabilo"></div>
+      <div style="margin-bottom:10px" id="keyRow"><label for="sKey">Lastniški ključ (samo za lastnika)</label><input type="text" id="sKey" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="iz zavihka Nastavitve v preglednici"></div>
+      <div class="note" id="invNote" hidden>Povabilo je prepoznano. Klikni Naprej.</div>
       <div class="msg" id="s1Msg"></div>
-      <button class="btn" type="button" id="sConnect">Poveži</button>
+      <button class="btn" type="button" id="sConnect">Naprej</button>
     </div>
     <div class="card" id="step2" hidden>
-      <h2>Kdo si?</h2>
-      <div class="sub" style="margin:0">Če že vnašaš na drugi napravi, izberi svoje ime.</div>
+      <h2 id="s2Title">Pridruži se izzivu</h2>
+      <div class="sub" style="margin:0" id="s2Sub"></div>
       <div class="who" id="whoList"></div>
-      <div class="sep" id="whoSep">ali nov udeleženec</div>
+      <div class="sep" id="whoSep">ali nov lastniški profil</div>
       <div style="margin-bottom:10px"><label for="sName">Tvoje ime</label><input type="text" id="sName" maxlength="40" placeholder="npr. Luka"></div>
       <div style="margin-bottom:10px"><label for="sGoal">Cilj (m)</label><input type="number" id="sGoal" inputmode="numeric" value="100000" min="1000" step="1000"></div>
       <div class="msg" id="s2Msg"></div>
@@ -226,10 +242,24 @@ main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px 
     <!-- NASTAVITVE -->
     <div id="v-nastavitve" hidden>
       <section class="card">
-        <h2>Povabi prijatelja</h2>
-        <div class="sub" style="margin:0">Pošlji mu to povezavo. Ko jo odpre, vpiše svoje ime in se pojavi na gori.</div>
-        <input class="inv" id="invLink" readonly>
-        <div style="margin-top:10px"><button class="btn sec" type="button" id="invCopy">Kopiraj povezavo</button></div>
+        <h2>Udeleženci</h2>
+        <ul class="list" id="ppl"></ul>
+        <div id="adminBox" hidden>
+          <div style="margin-top:12px"><button class="btn" type="button" id="invNew">Ustvari povabilo</button></div>
+          <div class="sub" style="margin-top:8px">Povabilo lahko uporabi samo ena oseba in velja 7 dni. Ko ga nekdo uporabi, ne deluje več.</div>
+          <div id="invOut" hidden style="margin-top:10px">
+            <input class="inv" id="invLink" readonly>
+            <div style="margin-top:8px"><button class="btn sec" type="button" id="invCopy">Kopiraj povabilo</button></div>
+          </div>
+          <div id="invOpen" style="margin-top:10px"></div>
+        </div>
+        <div class="sub" id="memberNote" style="margin-top:10px" hidden>Nove udeležence lahko povabi samo lastnik izziva.</div>
+      </section>
+      <section class="card">
+        <h2>Moja druga naprava</h2>
+        <div class="sub" style="margin:0">Če želiš aplikacijo uporabljati še na drugem telefonu ali računalniku, tam odpri to povezavo. Prijavi te kot tebe, zato je ne pošiljaj drugim.</div>
+        <input class="inv" id="devLink" readonly>
+        <div style="margin-top:8px"><button class="btn sec" type="button" id="devCopy">Kopiraj povezavo</button></div>
       </section>
       <section class="card">
         <h2>Moje nastavitve</h2>
@@ -262,10 +292,10 @@ var MONTHS=["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","d
 var WEEKDAYS=["ned","pon","tor","sre","čet","pet","sob"];
 var COLORS=["var(--accent)","var(--c2)","var(--c3)","var(--c4)"];
 
-var conn=null;            // {url,key,uid}
+var conn=null;            // {url,token,uid,admin}
 var server={users:[],entries:[],syncedAt:0};
 var outbox=[];
-var pending=null;         // {url,key,data} med nastavitvijo
+var pending=null;         // {mode,url,key|invite,data} med prijavo
 var syncing=false, syncAgain=false, lastErr="";
 var editingId=null, showAll=false, confirmingId=null, confirmTimer=null, logoutArmed=false;
 
@@ -310,31 +340,35 @@ function normEntry(x){
 /* ---------- strežnik (Google Apps Script) ---------- */
 function withTimeout(ms){var c=new AbortController();setTimeout(function(){c.abort()},ms);return c.signal}
 async function readJson(r){
-  var t=await r.text();
-  try{return JSON.parse(t)}catch(e){throw new Error("Strežnik ni vrnil pravih podatkov. Preveri povezavo in da je uvedba dostopna vsem.")}
-}
-async function apiGet(url,key){
-  var r=await fetch(url+(url.indexOf("?")<0?"?":"&")+"action=all&key="+encodeURIComponent(key),{signal:withTimeout(25000),cache:"no-store"});
-  var j=await readJson(r);
-  if(!j.ok) throw new Error(j.error||"Napaka strežnika");
-  return j.data;
-}
-async function apiPost(ops){
-  var r=await fetch(conn.url,{method:"POST",body:JSON.stringify({key:conn.key,ops:ops}),signal:withTimeout(30000)});
-  var j=await readJson(r);
-  if(!j.ok) throw new Error(j.error||"Napaka strežnika");
+  var t=await r.text(), j;
+  try{j=JSON.parse(t)}catch(e){throw new Error("Strežnik ni vrnil pravih podatkov. Preveri povezavo in da je uvedba dostopna vsem.")}
+  if(!j.ok){var er=new Error(j.error||"Napaka strežnika");er.code=j.code||"";throw er}
   return j;
+}
+async function apiGet(url,params){
+  var qs=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k])}).join("&");
+  var r=await fetch(url+(url.indexOf("?")<0?"?":"&")+"action=all&"+qs,{signal:withTimeout(25000),cache:"no-store"});
+  return readJson(r);
+}
+async function apiPost(url,body){
+  var r=await fetch(url,{method:"POST",body:JSON.stringify(body),signal:withTimeout(30000)});
+  return readJson(r);
+}
+function errMsg(e){
+  if(e&&e.name==="AbortError") return "Strežnik se ne odziva";
+  if(e&&e.message&&!/fetch|network|load failed/i.test(e.message)) return e.message;
+  return "Brez povezave";
 }
 
 /* ---------- pogled: podatki strežnika + čakajoče spremembe ---------- */
 function view(){
   var users={}, entries={};
-  server.users.forEach(function(u){users[u.id]={id:u.id,name:u.name,cfg:normCfg(u)}});
+  server.users.forEach(function(u){users[u.id]={id:u.id,name:u.name,admin:!!u.admin,cfg:normCfg(u)}});
   server.entries.forEach(function(e){var n=normEntry(e);if(n) entries[n.id]=n});
   outbox.forEach(function(op){
     if(op.type==="entry"){var n=normEntry(op.entry);if(n) entries[n.id]=n}
     else if(op.type==="del") delete entries[op.id];
-    else if(op.type==="user") users[op.user.id]={id:op.user.id,name:op.user.name,cfg:normCfg(op.user)};
+    else if(op.type==="user"){var pu=users[op.user.id];users[op.user.id]={id:op.user.id,name:op.user.name,admin:!!(pu&&pu.admin),cfg:normCfg(op.user)}}
   });
   var byUser={};
   Object.keys(entries).forEach(function(id){var e=entries[id];(byUser[e.uid]=byUser[e.uid]||[]).push(e)});
@@ -361,42 +395,91 @@ function nameOf(uid){
 /* ---------- čakalna vrsta in sinhronizacija ---------- */
 function saveLocal(){lsSet(K_DATA,server);lsSet(K_OUT,outbox)}
 function queue(op){op.opId=newId("o");outbox.push(op);saveLocal();render();sync()}
+function applyData(j){
+  var d=j.data||{};
+  server={users:d.users||[],entries:d.entries||[],invites:d.invites||[],syncedAt:Date.now()};
+  if(j.me&&conn){conn.admin=!!j.me.admin;lsSet(K_CONN,conn)}
+  saveLocal();
+}
+function setHash(){if(conn&&conn.token) history.replaceState(null,"",location.pathname+location.search+"#p="+b64e({u:conn.url,t:conn.token,i:conn.uid}))}
+function lostAccess(msg){
+  lsDel(K_CONN);lsDel(K_DATA);lsDel(K_OUT);
+  conn=null;server={users:[],entries:[],syncedAt:0};outbox=[];syncing=false;
+  history.replaceState(null,"",location.pathname+location.search);
+  showSetup();$("#s1Msg").textContent=msg;
+}
 async function sync(){
   if(!conn) return;
   if(syncing){syncAgain=true;return}
   syncing=true;renderSync();
   try{
-    var data;
+    if(conn.key&&!conn.token){   // prehod s stare različice (skupni ključ) na osebni dostop
+      var c=await apiPost(conn.url,{action:"claim",key:conn.key,uid:conn.uid});
+      conn={url:conn.url,token:c.token,uid:c.me.uid,admin:!!c.me.admin};lsSet(K_CONN,conn);setHash();
+    }
+    var res;
     if(outbox.length){
       var ops=outbox.slice(0,200);
-      var res=await apiPost(ops);
+      res=await apiPost(conn.url,{t:conn.token,ops:ops});
       var done={};(res.done||[]).forEach(function(id){done[id]=true});
       outbox=outbox.filter(function(o){return !done[o.opId]});
       if(res.failed&&res.failed.length) toast("Strežnik ni sprejel spremembe: "+res.failed[0].error);
-      data=res.data;
       if(outbox.length) syncAgain=true;
     }else{
-      data=await apiGet(conn.url,conn.key);
+      res=await apiGet(conn.url,{t:conn.token});
     }
-    server={users:data.users||[],entries:data.entries||[],syncedAt:Date.now()};
+    applyData(res);
     lastErr="";
-    saveLocal();
   }catch(e){
-    lastErr=(e&&e.name==="AbortError")?"Strežnik se ne odziva":(e&&e.message&&!/fetch|network|load failed/i.test(e.message)?e.message:"Brez povezave");
+    if(e&&(e.code==="NO_ACCESS"||e.code==="BAD_KEY"||(e.code==="BAD"&&conn&&conn.key))){
+      lostAccess(e.code==="NO_ACCESS"?"Ta naprava nima več dostopa do izziva. Za ponovno prijavo potrebuješ novo povabilo lastnika.":"Prijava ni več veljavna. Poveži se znova.");
+      return;
+    }
+    lastErr=errMsg(e);
   }
   syncing=false;
   render();
   if(syncAgain&&!lastErr){syncAgain=false;sync()}else syncAgain=false;
 }
+async function adminCall(op){
+  if(!conn||!conn.token) return null;
+  op.opId=newId("o");
+  try{
+    var j=await apiPost(conn.url,{t:conn.token,ops:[op]});
+    if(j.failed&&j.failed.length) throw new Error(j.failed[0].error);
+    applyData(j);render();
+    return (j.results&&j.results[op.opId])||{};
+  }catch(e){
+    if(e&&e.code==="NO_ACCESS"){lostAccess("Ta naprava nima več dostopa do izziva.");return null}
+    toast(errMsg(e)==="Brez povezave"?"Za to potrebuješ internet.":errMsg(e));
+    return null;
+  }
+}
+var IC_OK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+var IC_SYNC='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>';
+var IC_OFF='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+function renderHeader(){
+  var u=myUser(), first=String(u.name||"").trim().split(/\s+/)[0];
+  $("#hTitle").textContent=first?"Živjo, "+first:"Živjo";
+  var c=compute(cfg(),myEntries()), sub;
+  if(c.status==="before"){var n=dayDiff(c.today,c.cfg.start);sub="še "+plural(n,["dan","dneva","dnevi","dni"])+" do začetka izziva"}
+  else if(c.status==="after") sub=c.total>=c.cfg.goal?"cilj dosežen, bravo":"izziv je končan";
+  else if(c.total>=c.cfg.goal) sub="cilj dosežen, bravo";
+  else if(c.byDate[c.today]) sub="danes že "+fmt(c.byDate[c.today])+" m, lepo";
+  else if(c.total<c.planned) sub="do načrta manjka "+fmt(c.planned-c.total)+" m";
+  else sub="pred načrtom si za "+fmt(c.total-c.planned)+" m";
+  $("#hSub").textContent=sub;
+}
 function renderSync(){
   var el=$("#sync");if(!conn){el.hidden=true;return}
-  el.hidden=false;el.classList.toggle("err",!!lastErr);
-  var n=outbox.length, wait=n?" · "+plural(n,["sprememba čaka","spremembi čakata","spremembe čakajo","sprememb čaka"]):"";
-  if(syncing) el.textContent="Sinhroniziram …";
-  else if(lastErr) el.textContent=lastErr+wait;
-  else if(n) el.textContent="Pošiljam"+wait;
-  else if(server.syncedAt){var d=new Date(server.syncedAt);el.textContent="Posodobljeno ob "+pad(d.getHours())+":"+pad(d.getMinutes())}
-  else el.textContent="";
+  el.hidden=false;el.classList.toggle("err",!!lastErr);el.classList.toggle("busy",syncing);
+  var n=outbox.length, full="";
+  if(syncing){el.innerHTML=IC_SYNC+"<span>Sinhroniziram</span>";full="Sinhroniziram …"}
+  else if(lastErr){el.innerHTML=IC_OFF+"<span></span>";el.lastChild.textContent=n?"Čaka: "+n:lastErr;full=lastErr+(n?" · "+plural(n,["sprememba čaka","spremembi čakata","spremembe čakajo","sprememb čaka"]):"")}
+  else if(n){el.innerHTML=IC_SYNC+"<span>Pošiljam "+n+"</span>";full="Pošiljam"}
+  else if(server.syncedAt){var d=new Date(server.syncedAt), hm=pad(d.getHours())+":"+pad(d.getMinutes());el.innerHTML=IC_OK+"<span>"+hm+"</span>";full="Posodobljeno ob "+hm+". Tapni za osvežitev."}
+  else el.innerHTML="";
+  el.title=full;el.setAttribute("aria-label",full);
 }
 $("#sync").addEventListener("click",function(){sync()});
 
@@ -686,6 +769,7 @@ function render(){
   renderSync();
   if(!conn) return;
   V=view();
+  renderHeader();
   if(!sel||(sel!==me()&&!V.users[sel])) sel=me();
   if(tab==="pregled"){
     var rows=allRows();
@@ -695,7 +779,7 @@ function render(){
     var c=compute(cfgOf(sel),entriesOf(sel));
     renderChips();renderSummary(c);renderPace(c);renderMonths(c);renderStats(c);renderList();
   }else{
-    fillCfgForm();$("#invLink").value=inviteLink();
+    renderSettings();
   }
 }
 
@@ -777,60 +861,128 @@ $("#logout").addEventListener("click",function(){
   showSetup();
 });
 
-/* ---------- povabilo ---------- */
+/* ---------- udeleženci, povabila, druga naprava ---------- */
 function baseUrl(){return location.origin+location.pathname}
-function inviteLink(){return conn?baseUrl()+"#povabilo="+b64e({u:conn.url,k:conn.key}):""}
-$("#invCopy").addEventListener("click",async function(){
-  var t=inviteLink();
-  try{await navigator.clipboard.writeText(t);toast("Povezava kopirana")}
-  catch(e){var i=$("#invLink");i.focus();i.select();toast("Označeno, kopiraj ročno")}
+function inviteLinkFor(code){return baseUrl()+"#povabilo="+b64e({u:conn.url,i:code})}
+function deviceLink(){return conn&&conn.token?baseUrl()+"#p="+b64e({u:conn.url,t:conn.token,i:conn.uid}):""}
+var removeArmed=null, removeTimer=null, cancelArmed=null, lastInv=null;
+function renderSettings(){
+  fillCfgForm();
+  var admin=!!(conn&&conn.admin);
+  $("#adminBox").hidden=!admin;$("#memberNote").hidden=admin;
+  var ul=$("#ppl");ul.textContent="";
+  people().forEach(function(u){
+    var li=document.createElement("li"), us=V.users[u];
+    li.innerHTML='<span class="dot" style="width:10px;height:10px;border-radius:50%;flex:none;background:'+colorOf(u)+'"></span><div class="d"><b></b><span></span></div>';
+    li.querySelector("b").textContent=nameOf(u);
+    li.querySelector(".d span").textContent=us&&us.admin?"lastnik":"udeleženec";
+    if(admin&&u!==me()){
+      var b=document.createElement("button");b.type="button";b.className="btn sec sm";
+      b.textContent=removeArmed===u?"Res? Izbriše tudi vnose":"Odstrani";
+      if(removeArmed===u) b.style.color="var(--warn)";
+      b.addEventListener("click",async function(){
+        if(removeArmed!==u){removeArmed=u;clearTimeout(removeTimer);removeTimer=setTimeout(function(){removeArmed=null;render()},4000);render();return}
+        removeArmed=null;b.disabled=true;
+        var r=await adminCall({type:"removeUser",uid:u});
+        if(r){toast("Udeleženec odstranjen");if(sel===u) sel=me()}
+        render();
+      });
+      li.appendChild(b);
+    }
+    ul.appendChild(li);
+  });
+  var box=$("#invOpen");box.textContent="";
+  if(admin){
+    (server.invites||[]).forEach(function(inv){
+      var row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)";
+      var d=new Date(inv.expires);
+      row.innerHTML='<span class="sub" style="flex:1;margin:0">Odprto povabilo · velja do '+d.getDate()+'. '+(d.getMonth()+1)+'.</span>';
+      var cp=document.createElement("button");cp.type="button";cp.className="btn sec sm";cp.textContent="Kopiraj";
+      cp.addEventListener("click",function(){copyText(inviteLinkFor(inv.code),"Povabilo kopirano")});
+      var x=document.createElement("button");x.type="button";x.className="btn sec sm";x.textContent=cancelArmed===inv.code?"Res?":"Prekliči";
+      x.addEventListener("click",async function(){
+        if(cancelArmed!==inv.code){cancelArmed=inv.code;setTimeout(function(){cancelArmed=null;render()},3000);render();return}
+        cancelArmed=null;var r=await adminCall({type:"cancelInvite",code:inv.code});if(r) toast("Povabilo preklicano");
+      });
+      row.appendChild(cp);row.appendChild(x);box.appendChild(row);
+    });
+  }
+  if(lastInv&&!(admin&&(server.invites||[]).some(function(i){return i.code===lastInv}))){lastInv=null;$("#invOut").hidden=true}
+  $("#devLink").value=deviceLink();
+}
+async function copyText(t,okMsg,inputSel){
+  try{await navigator.clipboard.writeText(t);toast(okMsg)}
+  catch(e){if(inputSel){var i=$(inputSel);i.focus();i.select()}toast("Kopiraj ročno")}
+}
+$("#invNew").addEventListener("click",async function(){
+  var b=this;b.disabled=true;b.textContent="Ustvarjam …";
+  var r=await adminCall({type:"invite"});
+  b.disabled=false;b.textContent="Ustvari povabilo";
+  if(r&&r.code){
+    var link=inviteLinkFor(r.code);lastInv=r.code;
+    $("#invOut").hidden=false;$("#invLink").value=link;
+    copyText(link,"Povabilo ustvarjeno in kopirano","#invLink");
+  }
 });
+$("#invCopy").addEventListener("click",function(){copyText($("#invLink").value,"Povabilo kopirano","#invLink")});
+$("#devCopy").addEventListener("click",function(){copyText(deviceLink(),"Povezava kopirana","#devLink")});
 
-/* ---------- nastavitev povezave ---------- */
+/* ---------- prijava ---------- */
 function showSetup(){
   $("#app").hidden=true;$("#setup").hidden=false;$("#step1").hidden=false;$("#step2").hidden=true;
+  $("#hTitle").textContent="Živjo";$("#hSub").textContent="prijavi se v izziv";
   renderSync();
 }
 function showApp(){
   $("#setup").hidden=true;$("#app").hidden=false;tab="pregled";sel=null;
-  history.replaceState(null,"",location.pathname+location.search+"#p="+b64e({u:conn.url,k:conn.key,i:conn.uid}));
-  resetForm();render();
+  setTab("pregled");setHash();resetForm();render();
 }
-function parseInvite(text){
-  var m=/#(?:povabilo|p)=([A-Za-z0-9_-]+)/.exec(text||"");
+function parseLink(text){
+  var m=/#(povabilo|p)=([A-Za-z0-9_-]+)/.exec(text||"");
   if(!m) return null;
-  var o=b64d(m[1]);
-  return o&&o.u&&o.k?o:null;
+  var o=b64d(m[2]);
+  if(!o||!o.u) return null;
+  return {kind:m[1],url:o.u,invite:o.i&&m[1]==="povabilo"?o.i:null,key:o.k||null,token:o.t||null,uid:m[1]==="p"?o.i:null};
 }
-function cleanUrl(u){u=u.trim();return u}
+var invCode=null;
+function applyInviteField(){
+  var l=parseLink($("#sUrl").value);
+  invCode=null;
+  if(l&&l.kind==="povabilo"&&l.invite){$("#sUrl").value=l.url;invCode=l.invite}
+  else if(l&&l.key){$("#sUrl").value=l.url;$("#sKey").value=l.key}
+  $("#keyRow").hidden=!!invCode;$("#invNote").hidden=!invCode;
+}
 $("#sUrl").addEventListener("input",function(){
-  var inv=parseInvite(this.value);
-  if(inv){this.value=inv.u;$("#sKey").value=inv.k}
+  if(!/#(povabilo|p)=/.test(this.value)&&invCode){invCode=null;$("#keyRow").hidden=false;$("#invNote").hidden=true}
+  applyInviteField();
 });
+function validUrl(url){return /^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)||/^http:\/\/(localhost|127\.0\.0\.1)/.test(url)}
 async function connect(){
-  var url=cleanUrl($("#sUrl").value), key=$("#sKey").value.trim(), msg=$("#s1Msg");
+  var url=$("#sUrl").value.trim(), key=$("#sKey").value.trim(), msg=$("#s1Msg");
   msg.textContent="";
-  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)/.test(url)){msg.textContent="Povezava mora biti URL Google skripte (https://script.google.com/…/exec).";return}
-  if(!key){msg.textContent="Vpiši ključ.";return}
+  if(!validUrl(url)){msg.textContent="Prilepi povabilo ali povezavo do Google skripte (https://script.google.com/…/exec).";return}
+  if(invCode){pending={mode:"join",url:url,invite:invCode};showStep2();return}
+  if(!key){msg.textContent="Vpiši lastniški ključ ali prilepi povabilo.";return}
   var btn=$("#sConnect");btn.disabled=true;btn.textContent="Povezujem …";
   try{
-    var data=await apiGet(url,key);
-    pending={url:url,key:key,data:data};
+    var j=await apiGet(url,{key:key});
+    pending={mode:"owner",url:url,key:key,data:j.data||{}};
     showStep2();
-  }catch(e){
-    msg.textContent=e&&e.name==="AbortError"?"Strežnik se ne odziva.":(e&&e.message&&!/fetch|network|load failed/i.test(e.message)?e.message:"Povezava ni uspela. Preveri URL in internet.");
-  }
-  btn.disabled=false;btn.textContent="Poveži";
+  }catch(e){msg.textContent=errMsg(e)==="Brez povezave"?"Povezava ni uspela. Preveri povezavo in internet.":errMsg(e)}
+  btn.disabled=false;btn.textContent="Naprej";
 }
 $("#sConnect").addEventListener("click",connect);
 function showStep2(){
   $("#step1").hidden=true;$("#step2").hidden=false;$("#s2Msg").textContent="";
-  var list=$("#whoList");list.textContent="";
-  var users=(pending.data.users||[]).slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name),"sl")});
+  var owner=pending.mode==="owner", list=$("#whoList");list.textContent="";
+  $("#s2Title").textContent=owner?"Lastnik: kdo si?":"Pridruži se izzivu";
+  $("#s2Sub").textContent=owner?"Izberi svoje ime ali ustvari svoj profil.":"Vpiši ime, s katerim te bodo videli ostali.";
+  $("#sJoin").textContent=owner?"Ustvari lastniški profil":"Pridruži se izzivu";
+  var users=owner?(pending.data.users||[]).slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name),"sl")}):[];
   users.forEach(function(u){
     var b=document.createElement("button");b.type="button";b.className="btn sec";b.style.width="100%";
-    b.textContent=u.name;
-    b.addEventListener("click",function(){finishSetup(u.id,null)});
+    b.textContent=u.name+(u.admin?" (lastnik)":"");
+    b.addEventListener("click",function(){doSetup({action:"claim",key:pending.key,uid:u.id})});
     list.appendChild(b);
   });
   list.hidden=!users.length;$("#whoSep").hidden=!users.length;
@@ -841,40 +993,44 @@ $("#sJoin").addEventListener("click",function(){
   msg.textContent="";
   if(!name){msg.textContent="Vpiši ime.";return}
   if(!(g>=1000)){msg.textContent="Cilj mora biti vsaj 1 000 m.";return}
-  if((pending.data.users||[]).some(function(u){return String(u.name).toLowerCase()===name.toLowerCase()})){msg.textContent="To ime že obstaja. Če si to ti, ga izberi zgoraj.";return}
-  finishSetup(newId("u"),{name:name,goal:g});
+  if(pending.mode==="owner") doSetup({action:"claim",key:pending.key,name:name,goal:g});
+  else doSetup({action:"join",invite:pending.invite,name:name,goal:g});
 });
-function finishSetup(uid,newUser){
-  conn={url:pending.url,key:pending.key,uid:uid};
-  server={users:pending.data.users||[],entries:pending.data.entries||[],syncedAt:Date.now()};
-  outbox=[];pending=null;
-  lsSet(K_CONN,conn);saveLocal();
-  showApp();
-  if(newUser) queue({type:"user",user:{id:uid,name:newUser.name,goal:newUser.goal,start:DEFAULT_CFG.start,end:DEFAULT_CFG.end}});
+async function doSetup(body){
+  var btn=$("#sJoin"), msg=$("#s2Msg"), label=btn.textContent;
+  btn.disabled=true;btn.textContent="Povezujem …";msg.textContent="";
+  try{
+    var j=await apiPost(pending.url,body);
+    conn={url:pending.url,token:j.token,uid:j.me.uid,admin:!!j.me.admin};
+    outbox=[];lsSet(K_CONN,conn);applyData(j);pending=null;invCode=null;
+    showApp();
+  }catch(e){msg.textContent=errMsg(e)==="Brez povezave"?"Povezava ni uspela. Preveri internet.":errMsg(e)}
+  btn.disabled=false;btn.textContent=label;
 }
 
 /* ---------- zagon ---------- */
 function init(){
   conn=lsGet(K_CONN);
-  var h=location.hash;
-  var pm=/^#p=([A-Za-z0-9_-]+)/.exec(h);
-  if(pm){
-    var o=b64d(pm[1]);
-    if(o&&o.u&&o.k&&o.i&&(!conn||conn.uid!==o.i||conn.url!==o.u)){conn={url:o.u,key:o.k,uid:o.i};lsSet(K_CONN,conn);lsDel(K_DATA);lsDel(K_OUT)}
+  var l=parseLink(location.hash);
+  if(l&&l.kind==="p"&&l.uid&&(l.token||l.key)){
+    if(!conn||conn.uid!==l.uid||conn.url!==l.url||(l.token&&conn.token!==l.token)){
+      conn=l.token?{url:l.url,token:l.token,uid:l.uid}:{url:l.url,key:l.key,uid:l.uid};
+      lsSet(K_CONN,conn);lsDel(K_DATA);lsDel(K_OUT);
+    }
   }
-  var inv=/^#povabilo=/.test(h)?parseInvite(h):null;
+  var inv=l&&l.kind==="povabilo"?l:null;
   if(conn&&!inv){
     server=lsGet(K_DATA)||server;outbox=lsGet(K_OUT)||[];
     if(!Array.isArray(server.users)) server={users:[],entries:[],syncedAt:0};
     showApp();sync();
   }else{
     showSetup();
-    if(inv){$("#sUrl").value=inv.u;$("#sKey").value=inv.k;connect()}
+    if(inv){$("#sUrl").value=location.hash;applyInviteField();if(invCode) connect()}
   }
   setInterval(function(){if(conn&&document.visibilityState==="visible") sync()},60000);
   document.addEventListener("visibilitychange",function(){if(conn&&document.visibilityState==="visible") sync()});
   window.addEventListener("online",function(){if(conn) sync()});
-  if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
     try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
   }
 }

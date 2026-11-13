@@ -1,5 +1,5 @@
 // 100 000 višinskih metrov – service worker (aplikacija deluje tudi brez signala)
-var CACHE = "vm100k-v2";
+var CACHE = "vm100k-v5";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
