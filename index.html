@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Izziv</title>
-<meta name="theme-color" content="#2d6e4e">
+<meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -110,6 +111,7 @@ main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px 
 .inv{width:100%;font-size:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}
 .steps{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
 .steps li{margin:3px 0}
+[hidden]{display:none!important}
 :root{--mtn:#e6e6e2;--mtn2:#d6d7d2}
 @media (prefers-color-scheme:dark){:root{--mtn:#26282b;--mtn2:#303236}}
 .good{color:var(--good)}
@@ -255,8 +257,8 @@ main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(48px 
           <div style="margin-top:12px"><button class="btn" type="button" id="invNew">Ustvari povabilo</button></div>
           <div class="sub" style="margin-top:8px">Povabilo lahko uporabi samo ena oseba in velja 7 dni. Ko ga nekdo uporabi, ne deluje več.</div>
           <div id="invOut" hidden style="margin-top:10px">
+            <div class="sub" style="margin:0 0 4px">Kopiranje ni uspelo. Označi povezavo in jo kopiraj ročno:</div>
             <input class="inv" id="invLink" readonly>
-            <div style="margin-top:8px"><button class="btn sec" type="button" id="invCopy">Kopiraj povabilo</button></div>
           </div>
           <div id="invOpen" style="margin-top:10px"></div>
         </div>
@@ -911,7 +913,7 @@ function renderSettings(){
       var d=new Date(inv.expires);
       row.innerHTML='<span class="sub" style="flex:1;margin:0">Odprto povabilo · velja do '+d.getDate()+'. '+(d.getMonth()+1)+'.</span>';
       var cp=document.createElement("button");cp.type="button";cp.className="btn sec sm";cp.textContent="Kopiraj";
-      cp.addEventListener("click",function(){copyText(inviteLinkFor(inv.code),"Povabilo kopirano")});
+      cp.addEventListener("click",function(){copyInvite(inv.code)});
       var x=document.createElement("button");x.type="button";x.className="btn sec sm";x.textContent=cancelArmed===inv.code?"Res?":"Prekliči";
       x.addEventListener("click",async function(){
         if(cancelArmed!==inv.code){cancelArmed=inv.code;setTimeout(function(){cancelArmed=null;render()},3000);render();return}
@@ -933,24 +935,23 @@ function renderSettings(){
 function setTheme(n){
   document.documentElement.setAttribute("data-theme",n);
   try{localStorage.setItem("vm100k-theme",n)}catch(e){}
-  var m=document.querySelector('meta[name=theme-color]');if(m) m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#2d6e4e");
   render();
 }
 async function copyText(t,okMsg,inputSel){
   try{await navigator.clipboard.writeText(t);toast(okMsg)}
   catch(e){if(inputSel){var i=$(inputSel);i.focus();i.select()}toast("Kopiraj ročno")}
 }
+async function copyInvite(code){
+  var link=inviteLinkFor(code);
+  try{await navigator.clipboard.writeText(link);$("#invOut").hidden=true;toast("Povabilo kopirano. Pošlji ga prijatelju.")}
+  catch(e){$("#invOut").hidden=false;var i=$("#invLink");i.value=link;i.focus();i.select()}
+}
 $("#invNew").addEventListener("click",async function(){
   var b=this;b.disabled=true;b.textContent="Ustvarjam …";
   var r=await adminCall({type:"invite"});
   b.disabled=false;b.textContent="Ustvari povabilo";
-  if(r&&r.code){
-    var link=inviteLinkFor(r.code);lastInv=r.code;
-    $("#invOut").hidden=false;$("#invLink").value=link;
-    copyText(link,"Povabilo ustvarjeno in kopirano","#invLink");
-  }
+  if(r&&r.code){lastInv=r.code;copyInvite(r.code)}
 });
-$("#invCopy").addEventListener("click",function(){copyText($("#invLink").value,"Povabilo kopirano","#invLink")});
 $("#devCopy").addEventListener("click",function(){copyText(deviceLink(),"Povezava kopirana","#devLink")});
 
 /* ---------- prijava ---------- */

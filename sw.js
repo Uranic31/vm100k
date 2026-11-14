@@ -1,5 +1,5 @@
-// 100 000 višinskih metrov – service worker (aplikacija deluje tudi brez signala)
-var CACHE = "vm100k-v7";
+// Izziv – service worker: vedno najprej internet, shranjena kopija samo brez povezave
+var CACHE = "vm100k-v8";
 var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
@@ -13,14 +13,10 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return; // Google skripte ne prestrezamo
-  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
-    // najprej omrežje (da dobiš novo različico), sicer shranjena kopija
-    e.respondWith(fetch(req).then(function (r) {
-      var copy = r.clone();
-      caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
-      return r;
-    }).catch(function () { return caches.match("./index.html"); }));
-    return;
-  }
-  e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+  var nav = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  var key = nav ? "./index.html" : req;
+  e.respondWith(fetch(req, { cache: "no-cache" }).then(function (r) {
+    if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }
+    return r;
+  }).catch(function () { return caches.match(key); }));
 });
