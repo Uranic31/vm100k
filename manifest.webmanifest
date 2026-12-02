@@ -1,6 +1,6 @@
 {
-  "name": "Izziv",
-  "short_name": "Izziv",
+  "name": "Dnevnik vzponov",
+  "short_name": "Dnevnik",
   "description": "Beleženje višinskih metrov in primerjava s prijatelji.",
   "lang": "sl",
   "display": "standalone",
